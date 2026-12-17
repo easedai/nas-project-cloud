@@ -4,9 +4,6 @@ import { e2eOwner, ownerStatePath } from "../helpers/e2eAuth";
 import { readSetupCode } from "../helpers/setupCode";
 
 setup("create the owner and enroll two-factor through the UI", async ({ page }) => {
-  // Fork-only evidence: fail before setup sends credentials.
-  await page.goto("/");
-  await expect(page).toHaveTitle("deliberate artifact demonstration", { timeout: 1000 });
   const created = await page.request.post("/api/auth/setup", { data: { ...e2eOwner, setupCode: readSetupCode() } });
   expect(created.status()).toBe(201);
 
